@@ -1,5 +1,5 @@
 > [!IMPORTANT]
-> **Use `data/siemens_fpa_model.xlsx` for testing this project.** The engine currently matches line items by exact name and is verified accurate only against this file. For future expansion, line item names can be adjusted to match required file format. Infact, a separate logic can be added to the code that helps read multiple excel formats and title names. See Known limitations below before testing with other companies' financial statements.
+> **Use `data/siemens_fpa_model.xlsx` for testing this project.** The engine currently matches line items by exact name and is verified accurate only against this file. For future expansion, line item names can be adjusted to match required file format. Infact, a separate logic can be added to the code that helps read multiple excel formats and title names. See known limitations below before testing with other companies' financial statements.
 
 # Automated FP&A Reporting Engine
 
