@@ -1,6 +1,12 @@
 > [!IMPORTANT]
 > **Use `data/siemens_fpa_model.xlsx` for testing this project.** The engine currently matches line items by exact name and is verified accurate only against this file. For future expansion, line item names can be adjusted to match required file format. Infact, a separate logic can be added to the code that helps read multiple excel formats and title names. See known limitations below before testing with other companies' financial statements.
 
+## Related work
+
+The Excel file used for testing (`data/siemens_fpa_model.xlsx`) is the same hand-built FP&A model this project is designed to automate. It's a full 5-statement model — Income Statement, Balance Sheet, Cash Flow Statement, Budget vs Actual, and Forecast — built manually from Siemens AG's FY2025 Consolidated Financial Statements, including hand-written variance commentary with documented assumptions and sourcing.
+
+That manual build came first, deliberately — so the AI-generated commentary produced by this engine could be judged against real analyst reasoning, rather than accepted at face value. This engine currently automates only the Income Statement and variance/commentary workflow; the other four tabs in the Excel model are not yet part of the automated pipeline (see Known Limitations above).
+
 # Automated FP&A Reporting Engine
 
 A Python tool that reads a company's income statement from Excel, calculates variance analysis, and generates AI-written commentary — automating the manual FP&A variance reporting process into a single-click workflow with a web interface.
@@ -59,9 +65,3 @@ This project pairs with a manually-built Excel FP&A model (Siemens AG FY2025) as
 ## Tech stack
 
 Python, pandas, openpyxl, Streamlit, Groq API (Llama 3.3 70B)
-
-## Related work
-
-The Excel file used for testing (`data/siemens_fpa_model.xlsx`) is the same hand-built FP&A model this project is designed to automate. It's a full 5-statement model — Income Statement, Balance Sheet, Cash Flow Statement, Budget vs Actual, and Forecast — built manually from Siemens AG's FY2025 Consolidated Financial Statements, including hand-written variance commentary with documented assumptions and sourcing.
-
-That manual build came first, deliberately — so the AI-generated commentary produced by this engine could be judged against real analyst reasoning, rather than accepted at face value. This engine currently automates only the Income Statement and variance/commentary workflow; the other four tabs in the Excel model are not yet part of the automated pipeline (see Known Limitations above).
