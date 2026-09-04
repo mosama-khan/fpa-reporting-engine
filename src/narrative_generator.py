@@ -40,12 +40,14 @@ Financial data:
 """
 
     response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         messages=[
             {"role": "user", "content": prompt}
         ],
         temperature=0.3,
-        max_tokens=600
+        # gpt-oss-120b is a reasoning model: this budget covers reasoning tokens
+        # as well as the answer, so 600 truncated the commentary to nothing.
+        max_tokens=3000
     )
 
     return response.choices[0].message.content
