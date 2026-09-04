@@ -3,3 +3,4 @@ openpyxl==3.1.5
 groq==1.6.0
 streamlit==1.60.0
 python-dotenv==1.2.2
+plotly==7.0.0

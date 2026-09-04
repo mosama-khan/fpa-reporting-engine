@@ -1,9 +1,11 @@
+import io
 import re
 from datetime import datetime
 
 import openpyxl
 from openpyxl.comments import Comment
 from openpyxl.styles import Alignment, Font
+from openpyxl.workbook.properties import CalcProperties
 
 from src.forecast_calculator import ASSUMPTION_ORDER, get_assumptions
 
@@ -21,11 +23,6 @@ REPORT_ORDER = [
 SUBTOTALS = ["Gross Profit", "Operating Income", "Income Before Tax",
              "Net Income (Continuing Operations)", "Net Income"]
 
-# The 12 line items that must be read from the uploaded Income Statement; the
-# rest of REPORT_ORDER is derived by calculate_subtotals().
-RAW_LINE_ITEMS = [item for item in REPORT_ORDER
-                  if item is not None and item not in SUBTOTALS]
-
 ACCT_FORMAT = "#,##0;(#,##0)"
 PCT_FORMAT = "0.0%"
 
@@ -35,11 +32,6 @@ DISCONTINUED_NOTE = ("Note: One-time gain from Innomotics sale. "
 PREPARED_BY = ("Prepared by Mohammad Osama Khan | All figures in € millions unless "
                "stated | These analysis are based on Siemens AG Consolidated Financial "
                "Statements FY2025.")
-
-
-def find_missing_line_items(raw_data):
-    """Line items the reader could not locate in the uploaded Income Statement."""
-    return [item for item in RAW_LINE_ITEMS if item not in raw_data]
 
 
 def _layout(start_row):
@@ -291,15 +283,19 @@ def _build_commentary(wb, commentary):
     return ws
 
 
-def build_report(input_path, variance_results, commentary, output_path,
-                 assumptions=None):
+def build_report(file_bytes, variance_results, commentary, assumptions=None):
     """Enrich the uploaded 3-statement workbook with three analysis tabs.
+
+    Takes the uploaded file's bytes and returns the finished workbook's bytes;
+    nothing touches disk.
 
     data_only stays at its default of False so the existing Income Statement /
     Balance Sheet / Cash Flow formulas survive the round-trip instead of being
-    flattened to static values.
+    flattened to static values. The round-trip does drop openpyxl's cached
+    formula results, so fullCalcOnLoad is set to make Excel recalculate on open
+    rather than showing blanks.
     """
-    wb = openpyxl.load_workbook(input_path)
+    wb = openpyxl.load_workbook(io.BytesIO(file_bytes))
 
     for sheet_name in ["Budget vs Actual", "Forecast", "Variance Commentary"]:
         if sheet_name in wb.sheetnames:
@@ -309,10 +305,16 @@ def build_report(input_path, variance_results, commentary, output_path,
     _build_forecast(wb, variance_results, assumptions)
     _build_commentary(wb, commentary)
 
-    wb.save(output_path)
-    return output_path
+    if wb.calculation is None:
+        wb.calculation = CalcProperties()
+    wb.calculation.fullCalcOnLoad = True
+
+    out = io.BytesIO()
+    wb.save(out)
+    out.seek(0)
+    return out.getvalue()
 
 
 def generate_output_filename():
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    return f"outputs/fpa_model_{timestamp}.xlsx"
+    return f"fpa_model_{timestamp}.xlsx"
