@@ -1,7 +1,7 @@
 > [!IMPORTANT]
-> **Use `data/siemens_fpa_raw.xlsx` to test this project.** It's the raw three-statement input the engine consumes — a workbook containing exactly `Income Statement`, `Balance Sheet` and `Cash Flow`, with live Excel formulas intact.
+> **Use `data/siemens_fpa_raw.xlsx` to test this project.** It's the raw three-statement input the engine consumes, a workbook containing exactly `Income Statement`, `Balance Sheet`, and `Cash Flow`, with live Excel formulas intact.
 >
-> Do **not** upload `data/siemens_fpa_model.xlsx` — that's the finished hand-built reference model (it already contains the output tabs), kept for comparison only. The engine matches line items by exact name and is verified only against the raw file — see Known limitations before trying other companies' statements.
+> Do **not** upload `data/siemens_fpa_model.xlsx`; that's the finished hand-built reference model (it already contains the output tabs), kept for comparison only. The engine matches line items by exact name and is verified only against the raw file — see Known limitations before trying other companies' statements.
 
 ## Related work
 
